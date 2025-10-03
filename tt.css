@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(to top, #2e003e, #1a081f, #2d1a32, #422d31);
+  font-family: "Dancing Script", cursive;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+.wish {
+  width: 700px;
+  text-align: center;
+  font-size: 28px;
+  line-height: 1.8;
+  background: rgba(255, 182, 193, 0.15);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  animation: fadeIn 2s ease forwards;
+  z-index: 2;
+}
+
+.moon {
+  position: absolute;
+  top: 50px;
+  right: 100px;
+  width: 120px;
+  height: 120px;
+  background: #fffacd;
+  border-radius: 50%;
+  box-shadow: 0 0 50px #fffacd, 0 0 100px #fffacd;
+  z-index: 1;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #fff;
+  animation: twinkle 2s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.lantern {
+  position: absolute;
+  top: -50px;
+  font-size: 34px;
+  animation: fall linear forwards;
+  z-index: 3;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(20deg); opacity: 0.9; }
+}
+
+
+.firework {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  background: yellow;
+  animation: shootUp 1s ease-out forwards;
+  z-index: 5;
+}
+
+@keyframes shootUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-400px); opacity: 0.8; }
+}
+
+.explosion {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: red;
+  animation: explode 0.8s ease-out forwards;
+  z-index: 5;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}
